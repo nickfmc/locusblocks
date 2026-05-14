@@ -1,0 +1,72 @@
+/**
+ * MAW Blocks Editor Styles
+ *
+ * Styles for the Gutenberg editor only
+ */
+
+@import 'variables';
+@import 'editor-panels';
+
+// Ensure all interactive elements in MAW blocks are clickable
+[class^="maw-"],
+[class*=" maw-"] {
+  // All buttons and interactive elements should be above decorative elements
+  .components-button,
+  button,
+  .wp-block-button,
+  input,
+  select,
+  textarea,
+  .components-base-control,
+  .components-panel__body,
+  .block-editor-block-list__block {
+    position: relative;
+    z-index: 10;
+  }
+
+  // Block appender needs higher z-index
+  .block-list-appender {
+    position: relative;
+    z-index: 15;
+  }
+
+  // Decorative pseudo-elements should stay below
+  &::before,
+  &::after {
+    z-index: 1;
+  }
+}
+
+// Global arrow styles for shared components
+.maw-arrow {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  
+  svg {
+    width: 100%;
+    height: 100%;
+    // Don't override fill/stroke - let the SVG control its own styling
+  }
+}
+
+.maw-video {
+  border: 1px dashed var(--maw-color-border);
+  padding: var(--maw-spacing-md);
+  min-height: 200px;
+
+  &.is-selected {
+    border-color: var(--maw-color-primary);
+    border-style: solid;
+  }
+}
+
+.maw-editor-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: #999;
+  font-style: italic;
+}
+

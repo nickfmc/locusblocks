@@ -1,0 +1,226 @@
+@import '../../assets/scss/variables';
+
+.maw-logo-carousel {
+  position: relative;
+  border: 2px solid #e8ecf1;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f8f9fb 0%, #ffffff 100%);
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: #f97316;
+    box-shadow: 0 4px 16px rgba(249, 115, 22, 0.12);
+  }
+
+  &::before {
+    content: 'Logo Carousel';
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    padding: 4px 12px;
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(249, 115, 22, 0.3);
+  }
+
+  &__container {
+    position: relative;
+  }
+
+  &__admin-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e8ecf1;
+
+    .components-button {
+      background: #f97316;
+      border-color: #f97316;
+
+      &:hover {
+        background: #ea580c;
+        border-color: #ea580c;
+      }
+    }
+  }
+
+  &__help-text {
+    margin: 0;
+    font-size: 13px;
+    color: #6b7280;
+  }
+
+  &__preview-wrapper {
+    position: relative;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px dashed #d1d5db;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  &__preview-track {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  &__preview-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: #f3f4f6;
+      border-color: #f97316;
+
+      .maw-logo-carousel__item-controls {
+        opacity: 1;
+      }
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+  }
+
+  &__item-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  &__width-input {
+    margin-bottom: 8px;
+
+    input {
+      font-size: 12px;
+      padding: 4px 8px;
+      height: 32px;
+    }
+
+    .components-base-control__label {
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+  }
+
+  &__reorder-controls {
+    display: flex;
+    gap: 4px;
+  }
+
+  &__move-btn {
+    font-size: 11px;
+    min-width: 24px;
+    height: 24px;
+    padding: 0;
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+  }
+
+  &__remove-btn {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    font-size: 11px;
+
+    &.is-destructive {
+      background: #dc2626;
+      border-color: #dc2626;
+
+      &:hover {
+        background: #b91c1c;
+        border-color: #b91c1c;
+      }
+    }
+  }
+
+  &__settings-info {
+    padding: 16px;
+    background: #fef3c7;
+    border: 1px solid #fbbf24;
+    border-radius: 6px;
+    margin-bottom: 0;
+
+    p {
+      margin: 4px 0;
+      font-size: 13px;
+      color: #78350f;
+
+      &:first-child {
+        margin-top: 0;
+      }
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    strong {
+      color: #78350f;
+    }
+  }
+
+  &__empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    background: #f9fafb;
+    border: 2px dashed #d1d5db;
+    border-radius: 8px;
+
+    p {
+      margin: 0;
+      color: #6b7280;
+      font-size: 14px;
+    }
+  }
+
+  .components-panel {
+    .components-toggle-control {
+      .components-form-toggle {
+        &.is-checked {
+          .components-form-toggle__track {
+            background-color: #f97316;
+          }
+        }
+      }
+    }
+
+    .components-select-control__input,
+    .components-text-control__input,
+    .components-input-control__input,
+    .components-range-control__slider {
+      &:focus {
+        border-color: #f97316;
+        box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+      }
+    }
+  }
+}
