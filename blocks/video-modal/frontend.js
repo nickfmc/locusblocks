@@ -2,6 +2,10 @@
  * Video Modal Block Frontend
  *
  * Handles modal creation and video playback
+ * 
+ * PUBLIC API:
+ * - window.MAWVideoModal.bindTriggerById('your-element-id')
+ *   Manually bind an external trigger element (useful for dynamically added elements)
  */
 
 // Prevent duplicate initialization
@@ -15,6 +19,8 @@ if (window.MAWVideoModalInitialized) {
             this.modals = new Map();
             this.activeModal = null;
             this.isOpening = false;
+            this.pendingExternalTriggers = []; // Track triggers not found yet
+            this.boundExternalTriggers = new Set(); // Track already bound triggers
             this.init();
         }
 
@@ -29,6 +35,12 @@ if (window.MAWVideoModalInitialized) {
     onReady() {
         this.initVideoModals();
         this.bindGlobalEvents();
+        
+        // Retry binding external triggers after a short delay
+        // This helps with elements that are added shortly after page load
+        setTimeout(() => this.retryPendingExternalTriggers(), 100);
+        setTimeout(() => this.retryPendingExternalTriggers(), 500);
+        setTimeout(() => this.retryPendingExternalTriggers(), 1000);
     }
 
     initVideoModals() {
@@ -36,7 +48,10 @@ if (window.MAWVideoModalInitialized) {
 
         triggers.forEach((block, index) => {
             const trigger = block.querySelector('.maw-video-modal__trigger');
-            if (!trigger) return;
+            const externalTriggerId = block.dataset.externalTriggerId;
+
+            // Skip if no trigger element and no external trigger ID
+            if (!trigger && !externalTriggerId) return;
 
             const modalId = `maw-video-modal-${index}`;
             const config = {
@@ -57,8 +72,8 @@ if (window.MAWVideoModalInitialized) {
             // Check if cover trigger should be disabled
             const disableCoverTrigger = block.dataset.disableCoverTrigger === 'true';
 
-            // Bind click event to the cover image trigger (unless disabled)
-            if (!disableCoverTrigger) {
+            // Bind click event to the cover image trigger (if it exists and not disabled)
+            if (trigger && !disableCoverTrigger) {
                 trigger.addEventListener('click', (e) => {
                     e.preventDefault();
                     e.stopPropagation();
@@ -79,30 +94,105 @@ if (window.MAWVideoModalInitialized) {
             }
 
             // Bind external trigger if specified
-            const externalTriggerId = block.dataset.externalTriggerId;
             if (externalTriggerId) {
-                const externalTrigger = document.getElementById(externalTriggerId);
-                if (externalTrigger) {
-                    externalTrigger.addEventListener('click', (e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        if (!this.isOpening && !this.activeModal) {
-                            this.openModal(modalId, config);
-                        }
-                    });
-
-                    externalTrigger.addEventListener('keydown', (e) => {
-                        if ((e.key === 'Enter' || e.key === ' ') && !this.isOpening && !this.activeModal) {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            this.openModal(modalId, config);
-                        }
-                    });
-                } else {
-                    console.warn(`MAW Video Modal: External trigger element with ID "${externalTriggerId}" not found.`);
-                }
+                this.bindExternalTrigger(externalTriggerId, modalId, config);
             }
         });
+    }
+
+    /**
+     * Bind an external trigger element to open a video modal
+     * @param {string} triggerId - The ID of the trigger element
+     * @param {string} modalId - The modal ID to open
+     * @param {object} config - The modal configuration
+     */
+    bindExternalTrigger(triggerId, modalId, config) {
+        // Skip if already bound
+        if (this.boundExternalTriggers.has(triggerId)) {
+            return true;
+        }
+
+        const externalTrigger = document.getElementById(triggerId);
+        if (externalTrigger) {
+            externalTrigger.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (!this.isOpening && !this.activeModal) {
+                    this.openModal(modalId, config);
+                }
+            });
+
+            externalTrigger.addEventListener('keydown', (e) => {
+                if ((e.key === 'Enter' || e.key === ' ') && !this.isOpening && !this.activeModal) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    this.openModal(modalId, config);
+                }
+            });
+
+            // Mark as bound
+            this.boundExternalTriggers.add(triggerId);
+            
+            // Remove from pending if it was there
+            this.pendingExternalTriggers = this.pendingExternalTriggers.filter(
+                item => item.triggerId !== triggerId
+            );
+            
+            return true;
+        } else {
+            // Add to pending list if not already there
+            const alreadyPending = this.pendingExternalTriggers.some(
+                item => item.triggerId === triggerId
+            );
+            
+            if (!alreadyPending) {
+                this.pendingExternalTriggers.push({ triggerId, modalId, config });
+                console.warn(`MAW Video Modal: External trigger element with ID "${triggerId}" not found yet. Will retry...`);
+            }
+            
+            return false;
+        }
+    }
+
+    /**
+     * Retry binding external triggers that weren't found initially
+     */
+    retryPendingExternalTriggers() {
+        if (this.pendingExternalTriggers.length === 0) {
+            return;
+        }
+
+        // Try to bind each pending trigger
+        this.pendingExternalTriggers.forEach(({ triggerId, modalId, config }) => {
+            this.bindExternalTrigger(triggerId, modalId, config);
+        });
+
+        // Log warning for any still-pending triggers
+        if (this.pendingExternalTriggers.length > 0) {
+            console.warn(
+                'MAW Video Modal: Still waiting for external triggers:',
+                this.pendingExternalTriggers.map(item => item.triggerId)
+            );
+        }
+    }
+
+    /**
+     * Public API: Manually bind an external trigger by ID
+     * Useful for dynamically added elements
+     * @param {string} triggerId - The ID of the trigger element
+     */
+    bindTriggerById(triggerId) {
+        // Find the modal configuration for this trigger
+        const pending = this.pendingExternalTriggers.find(
+            item => item.triggerId === triggerId
+        );
+        
+        if (pending) {
+            return this.bindExternalTrigger(pending.triggerId, pending.modalId, pending.config);
+        } else {
+            console.warn(`MAW Video Modal: No video modal configured for trigger ID "${triggerId}"`);
+            return false;
+        }
     }
 
     bindGlobalEvents() {
@@ -119,6 +209,77 @@ if (window.MAWVideoModalInitialized) {
         const g = parseInt(hex.slice(3, 5), 16);
         const b = parseInt(hex.slice(5, 7), 16);
         return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    /**
+     * Process embed code to add autoplay support for various providers
+     * @param {string} embedCode - The original iframe embed code
+     * @param {boolean} autoplay - Whether autoplay should be enabled
+     * @returns {string} - Modified embed code
+     */
+    processEmbedCode(embedCode, autoplay) {
+        // Extract the src attribute from the iframe
+        const srcMatch = embedCode.match(/src=["']([^"']+)["']/);
+        if (!srcMatch) {
+            // If we can't parse the src, just add the class and return
+            return embedCode.replace('<iframe', '<iframe class="maw-video-modal-overlay__iframe"');
+        }
+
+        let src = srcMatch[1];
+        
+        if (autoplay) {
+            // Detect provider and add appropriate autoplay parameter
+            if (src.includes('wistia.com') || src.includes('wistia.net')) {
+                // Wistia uses autoplay=true or autoplay=1
+                src = this.addUrlParam(src, 'autoplay', 'true');
+            } else if (src.includes('vimeo.com')) {
+                // Vimeo uses autoplay=1
+                src = this.addUrlParam(src, 'autoplay', '1');
+            } else if (src.includes('dailymotion.com')) {
+                // Dailymotion uses autoplay=1
+                src = this.addUrlParam(src, 'autoplay', '1');
+            } else {
+                // Generic fallback
+                src = this.addUrlParam(src, 'autoplay', '1');
+            }
+        }
+
+        // Replace the src in the embed code
+        let modifiedEmbed = embedCode.replace(/src=["']([^"']+)["']/, `src="${src}"`);
+        
+        // Add the class
+        modifiedEmbed = modifiedEmbed.replace('<iframe', '<iframe class="maw-video-modal-overlay__iframe"');
+        
+        // Add allow="autoplay" attribute if not present
+        if (autoplay && !modifiedEmbed.includes('allow=')) {
+            modifiedEmbed = modifiedEmbed.replace('<iframe', '<iframe allow="autoplay; fullscreen"');
+        } else if (autoplay && !modifiedEmbed.match(/allow=["'][^"']*autoplay/)) {
+            // Add autoplay to existing allow attribute
+            modifiedEmbed = modifiedEmbed.replace(/allow=["']([^"']+)["']/, (match, allowValue) => {
+                return `allow="${allowValue}; autoplay"`;
+            });
+        }
+
+        return modifiedEmbed;
+    }
+
+    /**
+     * Add or update a URL parameter
+     * @param {string} url - The URL to modify
+     * @param {string} param - The parameter name
+     * @param {string} value - The parameter value
+     * @returns {string} - Modified URL
+     */
+    addUrlParam(url, param, value) {
+        const separator = url.includes('?') ? '&' : '?';
+        // Check if param already exists
+        const paramRegex = new RegExp(`[?&]${param}=([^&]*)`);
+        if (paramRegex.test(url)) {
+            // Replace existing param
+            return url.replace(paramRegex, `$1${param}=${value}`);
+        }
+        // Add new param
+        return `${url}${separator}${param}=${value}`;
     }
 
     createModalElement(config) {
@@ -145,8 +306,8 @@ if (window.MAWVideoModalInitialized) {
                 ></iframe>
             `;
         } else if (config.videoSource === 'embed' && config.embedCode) {
-            // Use the embed code directly, but ensure it has the proper class
-            videoElement = config.embedCode.replace('<iframe', '<iframe class="maw-video-modal-overlay__iframe"');
+            // Parse and modify the embed code to support autoplay
+            videoElement = this.processEmbedCode(config.embedCode, config.autoplay);
         } else if (config.videoUrl) {
             const autoplayAttr = config.autoplay ? 'autoplay' : '';
             videoElement = `
@@ -266,6 +427,6 @@ if (window.MAWVideoModalInitialized) {
     }
 }
 
-    // Initialize
-    new MAWVideoModal();
+    // Initialize and expose globally
+    window.MAWVideoModal = window.MAWVideoModal || new MAWVideoModal();
 } // End guard

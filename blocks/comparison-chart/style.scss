@@ -1,0 +1,144 @@
+/**
+ * Comparison Chart Block Frontend Styles
+ */
+
+@import '../../assets/scss/variables';
+@import '../../assets/scss/mixins';
+
+.maw-comparison-chart {
+  display: block;
+  width: 100%;
+  
+  &__container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+
+  &__header-cell {
+    padding: var(--maw-spacing-md, 1.5rem) var(--maw-spacing-sm, 1rem);
+    text-align: center;
+    vertical-align: bottom;
+    border-bottom: 2px solid var(--maw-color-border, #e5e7eb);
+
+    &--label {
+      text-align: left;
+    }
+  }
+
+  &__superheading {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+    color: var(--maw-color-text-secondary, #6b7280);
+    font-weight: 600;
+  }
+
+  &__heading {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--maw-color-text, #1f2937);
+  }
+
+  &__body {
+    // Body styles
+  }
+
+  &__row {
+    border-bottom: 1px solid var(--maw-color-border, #e5e7eb);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__cell {
+    padding: var(--maw-spacing-sm, 1rem);
+    text-align: center;
+    vertical-align: middle;
+
+    &--label {
+      text-align: left;
+      font-weight: 500;
+      color: var(--maw-color-text, #1f2937);
+    }
+  }
+
+  &__status {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    
+    &--green {
+      background-color: #10b981;
+    }
+    
+    &--orange {
+      background-color: #f59e0b;
+    }
+    
+    &--red {
+      background-color: #ef4444;
+    }
+  }
+
+  &__text-with-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: #10b981;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  &__check {
+    font-weight: 700;
+  }
+
+  // Alignment modifiers
+  &.maw-comparison-chart--align-left {
+    .maw-comparison-chart__header-cell:not(.maw-comparison-chart__header-cell--label),
+    .maw-comparison-chart__cell:not(.maw-comparison-chart__cell--label) {
+      text-align: left;
+    }
+  }
+
+  &.maw-comparison-chart--align-right {
+    .maw-comparison-chart__header-cell:not(.maw-comparison-chart__header-cell--label),
+    .maw-comparison-chart__cell:not(.maw-comparison-chart__cell--label) {
+      text-align: right;
+    }
+  }
+
+  &.maw-comparison-chart--no-row-labels {
+    .maw-comparison-chart__header-cell:first-child,
+    .maw-comparison-chart__cell:first-child {
+      text-align: center;
+    }
+  }
+
+  // Responsive
+  @include maw-responsive(mobile) {
+    &__header-cell,
+    &__cell {
+      padding: var(--maw-spacing-xs, 0.5rem);
+    }
+
+    &__superheading {
+      font-size: 0.65rem;
+    }
+
+    &__heading {
+      font-size: 0.875rem;
+    }
+  }
+}

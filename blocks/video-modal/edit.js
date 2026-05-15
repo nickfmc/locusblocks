@@ -239,7 +239,7 @@ export default function Edit({ attributes, setAttributes }) {
                 <PanelBody title={__('Trigger Options', 'maw-blocks')} initialOpen={false}>
                     <TextControl
                         label={__('External Trigger ID', 'maw-blocks')}
-                        help={__('Enter the ID of an external element (without #) that will trigger this video modal. Leave empty to use only the cover image.', 'maw-blocks')}
+                        help={__('Enter the ID of an external element (without #) that will trigger this video modal. Can be used with or without a cover image.', 'maw-blocks')}
                         value={externalTriggerId}
                         onChange={(value) => setAttributes({ externalTriggerId: value })}
                         placeholder="my-button-id"
@@ -358,18 +358,40 @@ export default function Edit({ attributes, setAttributes }) {
             <div {...blockProps}>
                 {!coverImageUrl ? (
                     <div className="maw-video-modal__placeholder">
-                        <MediaUploadCheck>
-                            <MediaUpload
-                                onSelect={onSelectCover}
-                                allowedTypes={['image']}
-                                value={coverImageId}
-                                render={({ open }) => (
-                                    <Button onClick={open} variant="primary">
-                                        {__('Select Cover Image', 'maw-blocks')}
-                                    </Button>
-                                )}
-                            />
-                        </MediaUploadCheck>
+                        {externalTriggerId ? (
+                            <div style={{ padding: '20px', backgroundColor: '#f0f0f0', borderRadius: '4px', textAlign: 'center' }}>
+                                <p style={{ margin: '0 0 10px', fontWeight: 500 }}>
+                                    {__('🎬 External Trigger Mode', 'maw-blocks')}
+                                </p>
+                                <p style={{ margin: '0 0 10px', fontSize: '13px', color: '#666' }}>
+                                    {__('This video modal is configured to be triggered by an external element with ID:', 'maw-blocks')}
+                                </p>
+                                <code style={{ padding: '4px 8px', backgroundColor: '#fff', borderRadius: '2px', fontSize: '13px' }}>
+                                    #{externalTriggerId}
+                                </code>
+                                <p style={{ margin: '10px 0 0', fontSize: '12px', color: '#999' }}>
+                                    {__('No cover image needed. Add one below if you want a visible trigger as well.', 'maw-blocks')}
+                                </p>
+                            </div>
+                        ) : (
+                            <>
+                                <MediaUploadCheck>
+                                    <MediaUpload
+                                        onSelect={onSelectCover}
+                                        allowedTypes={['image']}
+                                        value={coverImageId}
+                                        render={({ open }) => (
+                                            <Button onClick={open} variant="primary">
+                                                {__('Select Cover Image', 'maw-blocks')}
+                                            </Button>
+                                        )}
+                                    />
+                                </MediaUploadCheck>
+                                <p style={{ marginTop: '10px', fontSize: '12px', color: '#666' }}>
+                                    {__('Or set an External Trigger ID in the Trigger Options panel', 'maw-blocks')}
+                                </p>
+                            </>
+                        )}
                     </div>
                 ) : (
                     <div className={elementClass('video-modal', 'trigger')}>

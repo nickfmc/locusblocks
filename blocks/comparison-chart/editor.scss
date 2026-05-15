@@ -1,0 +1,137 @@
+/**
+ * Comparison Chart Block Editor Styles
+ */
+
+@import '../../assets/scss/variables';
+
+.maw-comparison-chart {
+  position: relative;
+  border: 2px solid #e8ecf1;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f8f9fb 0%, #ffffff 100%);
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: #f97316;
+    box-shadow: 0 4px 16px rgba(249, 115, 22, 0.12);
+  }
+
+  &::before {
+    content: 'Comparison Chart';
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    padding: 4px 12px;
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(249, 115, 22, 0.3);
+  }
+
+  &__container {
+    margin-top: 8px;
+  }
+
+  &__table {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  &__header {
+    background: linear-gradient(180deg, #f9fafb 0%, #f3f4f6 100%);
+  }
+
+  &__header-cell {
+    border-right: 1px solid #e5e7eb;
+
+    &:last-child {
+      border-right: none;
+    }
+  }
+
+  &__superheading {
+    opacity: 0.7;
+  }
+
+  &__cell {
+    border-right: 1px solid #f3f4f6;
+
+    &:last-child {
+      border-right: none;
+    }
+
+    .components-base-control {
+      margin-bottom: 0;
+    }
+
+    .components-input-control {
+      width: 100%;
+      max-width: 150px;
+      margin: 0 auto;
+    }
+  }
+
+  &__status-preview {
+    margin-top: 8px;
+    min-height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__status {
+    width: 16px;
+    height: 16px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  &__text-with-check {
+    color: #10b981;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  // Editor panel styling
+  .components-panel {
+    .components-toggle-control {
+      .components-form-toggle {
+        &.is-checked {
+          .components-form-toggle__track {
+            background-color: #f97316;
+          }
+        }
+      }
+    }
+
+    .components-select-control__input,
+    .components-text-control__input,
+    .components-input-control__input {
+      &:focus {
+        border-color: #f97316;
+        box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+      }
+    }
+
+    .components-button {
+      &.is-primary {
+        background-color: #f97316;
+        border-color: #f97316;
+
+        &:hover:not(:disabled) {
+          background-color: #ea580c;
+          border-color: #ea580c;
+        }
+      }
+    }
+  }
+}

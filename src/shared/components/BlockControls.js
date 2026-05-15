@@ -94,14 +94,22 @@ export const SliderBehaviorPanel = ({ settings, onChange }) => (
             onChange={(value) => onChange({ ...settings, autoplay: value })}
         />
         {settings.autoplay && (
-            <RangeControl
-                label={__('Autoplay Speed (ms)', 'maw-blocks')}
-                value={settings.autoplaySpeed}
-                onChange={(value) => onChange({ ...settings, autoplaySpeed: value })}
-                min={1000}
-                max={10000}
-                step={500}
-            />
+            <>
+                <RangeControl
+                    label={__('Autoplay Speed (ms)', 'maw-blocks')}
+                    value={settings.autoplaySpeed}
+                    onChange={(value) => onChange({ ...settings, autoplaySpeed: value })}
+                    min={1000}
+                    max={10000}
+                    step={500}
+                />
+                <ToggleControl
+                    label={__('Pause on Hover', 'maw-blocks')}
+                    checked={settings.pauseOnHover}
+                    onChange={(value) => onChange({ ...settings, pauseOnHover: value })}
+                    help={__('Pause autoplay when hovering over the slider', 'maw-blocks')}
+                />
+            </>
         )}
         <ToggleControl
             label={__('Loop', 'maw-blocks')}

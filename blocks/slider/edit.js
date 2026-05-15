@@ -36,6 +36,7 @@ export default function Edit({ attributes, setAttributes }) {
         arrowPosition,
         autoplay,
         autoplaySpeed,
+        pauseOnHover,
         loop,
         endBehavior,
         speed,
@@ -71,6 +72,7 @@ export default function Edit({ attributes, setAttributes }) {
     const behaviorSettings = {
         autoplay,
         autoplaySpeed,
+        pauseOnHover,
         loop,
         endBehavior,
         speed,

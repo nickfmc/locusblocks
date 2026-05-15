@@ -1,7 +1,6 @@
 <?php
 /**
- * Plugin Name: MAW Blocks
- * Plugin URI: https://github.com/yourusername/maw-blocks
+ * Plugin Name: MAW Blocks for Locus
  * Description: Feature-rich, style-light Gutenberg blocks for custom WordPress solutions. Enable only what you need, style everything your way.
  * Version: 2.0.0
  * Author: Nick M
@@ -181,6 +180,14 @@ class MAW_Blocks {
                 'icon' => 'format-video',
                 'category' => 'maw-blocks',
                 'path' => 'blocks/video-modal'
+            ],
+            'comparison-chart' => [
+                'name' => 'maw-blocks/comparison-chart',
+                'title' => 'MAW Comparison Chart',
+                'description' => 'Create comparison charts with colored status indicators',
+                'icon' => 'grid-view',
+                'category' => 'maw-blocks',
+                'path' => 'blocks/comparison-chart'
             ]
         ];
 

@@ -41,14 +41,14 @@ export default function save({ attributes }) {
         disableCoverTrigger
     } = attributes;
 
-    // Don't render if no cover image
-    if (!coverImageUrl) {
-        return null;
-    }
-
     // Don't render if no video source
     const hasVideo = videoSource === 'self-hosted' ? videoUrl : (videoSource === 'youtube' ? getYouTubeId(youtubeUrl) : embedCode);
     if (!hasVideo) {
+        return null;
+    }
+
+    // If no cover image and no external trigger, don't render
+    if (!coverImageUrl && !externalTriggerId) {
         return null;
     }
 
@@ -57,6 +57,7 @@ export default function save({ attributes }) {
     const blockProps = useBlockProps.save({
         className: blockClass('video-modal', {
             'has-cover': coverImageUrl,
+            'external-trigger-only': !coverImageUrl && externalTriggerId,
             [`icon-${playIconSize}`]: showPlayIcon && playIconSize,
             [`modal-${modalSize}`]: modalSize
         }),
@@ -72,6 +73,15 @@ export default function save({ attributes }) {
         'data-external-trigger-id': externalTriggerId || '',
         'data-disable-cover-trigger': disableCoverTrigger
     });
+
+    // If no cover image, render hidden element for external trigger only
+    if (!coverImageUrl && externalTriggerId) {
+        return (
+            <div {...blockProps} style={{ display: 'none' }} aria-hidden="true">
+                {/* Hidden element - modal is triggered externally via ID: {externalTriggerId} */}
+            </div>
+        );
+    }
 
     return (
         <div {...blockProps}>

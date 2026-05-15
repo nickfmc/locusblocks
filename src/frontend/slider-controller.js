@@ -70,6 +70,7 @@ class SliderInstance {
         this.config = {
             autoplay: element.getAttribute('data-autoplay') === 'true',
             autoplaySpeed: parseInt(element.getAttribute('data-autoplay-speed')) || 3000,
+            pauseOnHover: element.getAttribute('data-pause-on-hover') !== 'false',
             loop: element.getAttribute('data-loop') === 'true',
             endBehavior: element.getAttribute('data-end-behavior') || 'loop',
             speed: parseInt(element.getAttribute('data-speed')) || 500,
@@ -305,13 +306,13 @@ class SliderInstance {
 
     setupEventListeners() {
         this.element.addEventListener('mouseenter', () => {
-            if (this.config.autoplay) {
+            if (this.config.autoplay && this.config.pauseOnHover) {
                 this.stopAutoplay();
             }
         });
 
         this.element.addEventListener('mouseleave', () => {
-            if (this.config.autoplay) {
+            if (this.config.autoplay && this.config.pauseOnHover) {
                 this.startAutoplay();
             }
         });

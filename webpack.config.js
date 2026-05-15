@@ -46,6 +46,9 @@ module.exports = {
         'blocks/video-modal/style': './blocks/video-modal/style.scss',
         'blocks/video-modal/editor': './blocks/video-modal/editor.scss',
         'blocks/video-modal/frontend': './blocks/video-modal/frontend.js',
+        'blocks/comparison-chart/index': './blocks/comparison-chart/index.js',
+        'blocks/comparison-chart/style': './blocks/comparison-chart/style.scss',
+        'blocks/comparison-chart/editor': './blocks/comparison-chart/editor.scss',
         'editor': './assets/scss/editor.scss'
     },
     output: {
@@ -64,7 +67,8 @@ module.exports = {
                 { from: 'blocks/masonry/block.json', to: 'blocks/masonry/block.json' },
                 { from: 'blocks/icon-list/block.json', to: 'blocks/icon-list/block.json' },
                 { from: 'blocks/google-map/block.json', to: 'blocks/google-map/block.json' },
-                { from: 'blocks/video-modal/block.json', to: 'blocks/video-modal/block.json' }
+                { from: 'blocks/video-modal/block.json', to: 'blocks/video-modal/block.json' },
+                { from: 'blocks/comparison-chart/block.json', to: 'blocks/comparison-chart/block.json' }
             ]
         })
     ]
